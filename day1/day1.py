@@ -11,3 +11,8 @@ for item in arr:
 top_three_ids = sorted(counts, key=counts.get, reverse=True)[:3]
 
 print(math.prod(top_three_ids))
+
+# part 2
+bottom_three_ids = sorted(counts, key=counts.get, reverse=False)[:3]
+
+print(math.prod(bottom_three_ids))
