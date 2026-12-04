@@ -23,3 +23,28 @@ for c in chars:
     current = target
 
 print(distance)
+
+# part 2
+counts = {color: 0 for color in waypoints}
+for c in chars:
+    counts[c] += 1
+
+current_p2 = 0
+total = 0
+
+for _ in range(len(chars)):
+    best_color = None
+    best_dist = 0
+    for color in counts:
+        if counts[color] > 0:
+            d = (waypoints[color] - current_p2) % 6
+            if d == 0:
+                d = 6
+            if d > best_dist:
+                best_dist = d
+                best_color = color
+    counts[best_color] -= 1
+    total += best_dist
+    current_p2 = waypoints[best_color]
+
+print(total)
